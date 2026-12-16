@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reveal Yourself as Doom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#030806;--forest:#0c2a1c;--em:#27e08a;--steel:#232b28;--silver:#c9d3cf}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 40%,var(--forest),var(--ink) 75%) fixed var(--ink);color:var(--silver);font:18px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.cta{font-family:Cinzel,Georgia,serif;line-height:1.15;color:#eef5f2}
+h1{font-size:clamp(2.2rem,5vw,4rem);text-shadow:0 0 34px #27e08a99}h2{font-size:clamp(1.8rem,4.5vw,3.4rem)}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;text-align:center;padding:48px 20px;}
+video{width:min(100%,1000px,100vh);aspect-ratio:16/9;object-fit:contain;display:block}
+.keyed{filter:url(#key) drop-shadow(0 0 22px #27e08a66)}
+button,.btn{font:600 1rem Barlow,sans-serif;color:var(--silver);background:var(--steel);border:1px solid #6d7d76;padding:12px 22px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--em);color:#fff}
+:focus-visible{outline:3px solid var(--em);outline-offset:4px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#intro{position:fixed;inset:0;z-index:9;background:radial-gradient(circle,var(--forest),#000 70%);display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:30px;transition:opacity .8s}
+#intro h1{animation:rise 1.4s both}#num{font:900 clamp(7rem,30vw,16rem)/1 Cinzel,serif;color:var(--em);height:1em}
+#num.go{animation:pulse 1s both}
+.done{opacity:0;pointer-events:none;visibility:hidden}
+#play{width:60px;height:60px;border-radius:50%;padding:0;font-size:2rem;line-height:1}
+.shots{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:min(100%,1000px)}.shots img{width:min(100%,310px);border-bottom:2px solid var(--em);filter:drop-shadow(0 0 14px #fff5)}
+#after{opacity:0;transition:opacity 1s}#after.on{opacity:1}
+.down{color:var(--em);text-decoration:none;display:inline-block;animation:float 2s infinite}
+#mask{position:relative;display:block;width:min(100%,360px);animation:float 5s ease-in-out infinite;color:#fff;text-decoration:none}
+#mask img{width:100%;display:block;filter:drop-shadow(0 0 3px var(--em)) drop-shadow(0 0 24px #27e08a55);transition:filter .3s}
+#mask:hover img,#mask:focus-visible img{filter:brightness(1.25) drop-shadow(0 0 6px var(--em)) drop-shadow(0 0 44px var(--em))}
+#mask span{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);white-space:nowrap;background:#000c;border:1px solid var(--em);padding:8px 18px;font-weight:600}
+#mask:hover span::before{content:"⬇ "}
+ol{list-style:none;padding:0;width:min(100%,720px);text-align:left;counter-reset:s}
+li{counter-increment:s;display:grid;grid-template-columns:80px 1fr;padding:22px 0;border-top:1px solid #27e08a44}
+li::before{content:"0" counter(s);font:900 2.4rem Cinzel,serif;color:var(--em)}li h3,li p{grid-column:2}li h3{grid-row:1;font-size:1.2rem}
+blockquote{width:min(100%,760px);background:#000a;border:1px solid #3c4a44;border-left:4px solid var(--em);padding:28px;text-align:left}
+.cta{font-size:2rem;font-weight:900;letter-spacing:.2em;color:var(--em);border:2px solid var(--em);padding:14px 48px;text-decoration:none;box-shadow:0 0 24px #27e08a66;transition:.25s}
+.cta:hover{background:var(--em);color:#000;box-shadow:0 0 60px var(--em)}
+.say{min-height:1.6em;color:var(--em);font-weight:600}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}main{position:relative;z-index:1}
+#fx::before,#fx::after{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 35% 22% at 20% 70%,#ffffff2e,transparent),radial-gradient(ellipse 30% 26% at 80% 30%,#ffffff24,transparent),radial-gradient(ellipse 45% 18% at 55% 90%,#ffffff30,transparent);animation:mist 14s ease-in-out infinite alternate}#fx::after{transform:scaleX(-1);animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes mist{to{translate:9% -6%}}
+#fx i{position:absolute;bottom:-8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px #fff9;animation:up linear infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes rise{from{opacity:0;transform:scale(1.3);filter:blur(12px)}}
+@keyframes pulse{0%{opacity:0;transform:scale(2.2)}30%{opacity:1;transform:scale(1);text-shadow:0 0 90px var(--em)}100%{opacity:0;transform:scale(.7)}}
+@keyframes float{50%{translate:0 -10px}}@keyframes up{to{transform:translateY(-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto!important}#num.go{animation:none}#fx{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="key" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 .9 0 0 0  0 0 1 0 0  3 -4 3 0 1.5"/><feComposite operator="in" in2="SourceAlpha"/></filter></svg>
+<div id="fx" aria-hidden="true"></div>
+<div id="intro"><h1>REVEAL YOURSELF AS DOOM</h1><div id="num" aria-live="assertive"></div><button id="enter">ENTER</button></div>
+<main>
+<section id="top"><h1>REVEAL YOURSELF AS DOOM</h1>
+<video id="v" class="keyed" src="assets/videos/anand-doom-reveal.mp4" playsinline preload="auto"></video>
+<button id="play" aria-label="Replay video" title="Replay">↻</button>
+<div id="after"><h2>THE MASK IS NO LONGER A SECRET.</h2><p>Now it’s your turn.</p><a class="down" href="#next">Scroll ↓</a></div></section>
+<section id="next"><h2>BECOME THE NEXT DOOM</h2><p>You’ve seen the transformation. Now create your own.</p>
+<a id="mask" class="dl" href="assets/videos/doom-sample-video.mp4" download="doom-sample-video.mp4" aria-label="Download sample video"><img src="assets/images/doom-mask.png" alt="Masked figure from the sample video"><span>DOWNLOAD SAMPLE</span></a>
+<a class="btn dl" href="assets/videos/doom-sample-video.mp4" download="doom-sample-video.mp4">Download sample video (16 MB)</a>
+<p class="say" id="got" role="status"></p>
+<p>Ready to reveal your own identity? Enter the transformation lab.</p>
+<a class="cta" href="https://remaker.ai/" target="_blank" rel="noopener noreferrer" title="Opens the AI transformation tool in a new tab">DOOM</a></section>
+<section><h2>YOUR TURN. YOUR FACE. YOUR DOOM.</h2><ol>
+<li><h3>Download the sample</h3><p>Tap the mask above to save the mask-reveal video.</p></li>
+<li><h3>Upload your image</h3><p>Click DOOM, then upload the sample video and a clear photo of yourself.</p></li>
+<li><h3>Generate your transformation</h3><p>Paste the prompt below and generate.</p></li></ol></section>
+<section><h2>THE TRANSFORMATION PROMPT</h2><p>One prompt. One image. A completely new identity.</p>
+<blockquote id="prompt">Replace Robert Downey Jr.'s face in the uploaded video with the face of the person in the uploaded reference image. Preserve the original video's sequence, camera angles, movements, expressions, timing, lighting, and Doctor Doom mask-removal action as closely as possible. Make the facial replacement realistic, seamless, and naturally integrated into every frame. Maintain consistent facial identity throughout the entire video. Do not change the background, costume, mask, or original cinematic atmosphere. The final result should look like a professionally produced cinematic face transformation.</blockquote>
+<button id="copy">COPY PROMPT</button><p class="say" id="copied" role="status"></p></section>
+<section><h2>THE FACES OF THE MASK</h2><div class="shots"><img src="assets/images/still-1.png" alt="Still 1 from the sample video" loading="lazy"><img src="assets/images/still-3.png" alt="Still 3 from the sample video" loading="lazy"><img src="assets/images/still-2.png" alt="Still 2 from the sample video" loading="lazy"></div></section>
+<section><h2>WHO’S BEHIND THE MASK?</h2><p>Your face. Your transformation. Your Doom.</p>
+<a class="cta" href="https://remaker.ai/" target="_blank" rel="noopener noreferrer">DOOM</a><a class="btn" href="#top">Back to top</a>
+<p style="font-size:.85rem;opacity:.7">Fan-made AI face-swap demo. Not affiliated with Marvel.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v');
+for(let i=0;i<110;i++){const p=document.createElement('i');const z=1+Math.random()*4;p.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;$('fx').append(p)}
+document.body.style.overflow='hidden';let n=3;
+function tick(){const e=$('num');if(!n)return start();e.textContent=n--;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(tick,1000)}
+$('enter').onclick=()=>{$('enter').style.visibility='hidden';v.muted=true;v.play().then(()=>{v.pause();v.muted=false}).catch(()=>v.muted=false);tick()};
+function start(){$('intro').classList.add('done');document.body.style.overflow='';play()}
+function play(){$('after').classList.remove('on');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play()})}
+$('play').onclick=play;
+v.onended=()=>$('after').classList.add('on');
+v.onerror=()=>{$('after').classList.add('on');$('after').textContent='The video failed to load.'};
+document.querySelectorAll('.dl').forEach(a=>a.onclick=()=>{
+ if(location.protocol==='file:'){a.target='_blank';$('got').textContent='Opened from your computer: in the new tab, use the menu or Ctrl+S to save the video.'}
+ else $('got').textContent='SAMPLE ACQUIRED. YOUR TRANSFORMATION BEGINS.'});
+$('copy').onclick=async()=>{const s=$('prompt').textContent;let ok=true;
+ try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+ $('copied').textContent=ok?'PROMPT COPIED.':'Copy failed. Select the text and copy it.';setTimeout(()=>$('copied').textContent='',2500)};
+</script></body></html>
