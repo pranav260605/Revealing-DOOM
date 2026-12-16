@@ -75,12 +75,22 @@ const $=id=>document.getElementById(id),v=$('v');
 for(let i=0;i<110;i++){const p=document.createElement('i');const z=1+Math.random()*4;p.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;$('fx').append(p)}
 document.body.style.overflow='hidden';let n=3;
 function tick(){const e=$('num');if(!n)return start();e.textContent=n--;e.classList.remove('go');void e.offsetWidth;e.classList.add('go');setTimeout(tick,1000)}
-$('enter').onclick=()=>{$('enter').style.visibility='hidden';v.muted=true;v.play().then(()=>{v.pause();v.muted=false}).catch(()=>v.muted=false);tick()};
+$('enter').onclick=()=>{$('enter').style.visibility='hidden';$('enter').disabled=true;$('enter').blur();v.muted=true;v.play().then(()=>{v.pause();v.muted=false}).catch(()=>v.muted=false);tick()};
 function start(){$('intro').classList.add('done');document.body.style.overflow='';play()}
 function play(){$('after').classList.remove('on');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play()})}
 $('play').onclick=play;
 v.onended=()=>$('after').classList.add('on');
 v.onerror=()=>{$('after').classList.add('on');$('after').textContent='The video failed to load.'};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  const el=e.target;
+  const tag=el&&el.tagName;
+  const isText=tag==='TEXTAREA'||(tag==='INPUT'&&!['button','submit','reset','checkbox','radio','range'].includes((el.type||'').toLowerCase()));
+  if(isText)return;
+  e.preventDefault();
+  if(el&&typeof el.blur==='function')el.blur();
+  if(window.scrollY>0)window.scrollTo({top:0,behavior:'auto'});
+},{capture:true});
 document.querySelectorAll('.dl').forEach(a=>a.onclick=()=>{
  if(location.protocol==='file:'){a.target='_blank';$('got').textContent='Opened from your computer: in the new tab, use the menu or Ctrl+S to save the video.'}
  else $('got').textContent='SAMPLE ACQUIRED. YOUR TRANSFORMATION BEGINS.'});
